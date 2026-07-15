@@ -1,0 +1,21 @@
+# Node
+node_modules/
+frontend/dist/
+
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+*.pyc
+
+# Runtime data / local DB
+backend/identity_widget.db
+*.db
+
+# OS
+.DS_Store
+
+# Electron packaging output
+dist-electron/
+out/

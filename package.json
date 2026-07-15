@@ -1,0 +1,21 @@
+{
+  "name": "identity-widget",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Floating desktop widget for continuous face identity verification during online exams",
+  "main": "electron/main.js",
+  "scripts": {
+    "backend": "cd backend && venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000",
+    "frontend:dev": "cd frontend && npm run dev",
+    "electron": "wait-on http://127.0.0.1:8000/health http://127.0.0.1:5173 && cross-env ELECTRON_START_URL=http://127.0.0.1:5173 electron .",
+    "dev": "concurrently -k -n BACKEND,FRONTEND,ELECTRON -c blue,magenta,green \"npm:backend\" \"npm:frontend:dev\" \"npm:electron\"",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "npm run build:frontend && concurrently -k -n BACKEND,ELECTRON -c blue,green \"npm:backend\" \"wait-on http://127.0.0.1:8000/health && electron .\""
+  },
+  "devDependencies": {
+    "concurrently": "8.2.2",
+    "cross-env": "7.0.3",
+    "electron": "31.7.7",
+    "wait-on": "7.2.0"
+  }
+}
